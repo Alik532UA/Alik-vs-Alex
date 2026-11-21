@@ -3,7 +3,7 @@
  * Allows community level creation, custom wave modifier scaling, and JSON schema validation.
  */
 import type { CustomLevelDefinition, LevelWaveConfig } from './levelSchema';
-import type { TowerId, EnemyId } from './types';
+import type { TowerId } from './types';
 
 export interface ScenarioModifier {
 	enemyHpMultiplier: number;
@@ -40,14 +40,16 @@ export function createCustomScenario(
 	baseLevel: CustomLevelDefinition,
 	modifier: ScenarioModifier
 ): CustomLevelDefinition {
-	const modifiedWaves: LevelWaveConfig[] = (modifier.customWaves || baseLevel.waves).map((wave) => ({
-		...wave,
-		rewardCredits: Math.round(wave.rewardCredits * modifier.creditsMultiplier),
-		enemies: wave.enemies.map((e) => ({
-			...e,
-			count: Math.max(1, Math.round(e.count * (modifier.enemyHpMultiplier < 1 ? 1.5 : 1)))
-		}))
-	}));
+	const modifiedWaves: LevelWaveConfig[] = (modifier.customWaves || baseLevel.waves).map(
+		(wave) => ({
+			...wave,
+			rewardCredits: Math.round(wave.rewardCredits * modifier.creditsMultiplier),
+			enemies: wave.enemies.map((e) => ({
+				...e,
+				count: Math.max(1, Math.round(e.count * (modifier.enemyHpMultiplier < 1 ? 1.5 : 1)))
+			}))
+		})
+	);
 
 	return {
 		...baseLevel,

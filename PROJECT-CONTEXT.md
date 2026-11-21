@@ -1,16 +1,42 @@
 ---
 Назва: Контекст проєкту Alik-vs-Alex
 Канон: selection_criteria/v10 та product_criteria/v10
-Дата оновлення: 2026-11-15
+Дата оновлення: 2026-11-21
 ---
 
 # Alik vs Alex — Project Context
+
+## 0. AI Executive Summary & Navigation Index (Швидкий довідник для агентів)
+
+> [!NOTE]
+> Цей розділ є головним вказівником для автономних AI-агентів (LLM). Використовуйте його як Single Source of Truth для миттєвої навігації без потреби парсити весь детальний інженерний контекст.
+
+| Параметр / Інваріант      | Значення                                                             | Локація у коді / Примітка                                          |
+| :------------------------ | :------------------------------------------------------------------- | :----------------------------------------------------------------- |
+| **Стек**                  | SvelteKit 3 + Svelte 5 (Runes) + TypeScript (`strict: true`) + TW v4 | [package.json](package.json), [svelte.config.js](svelte.config.js) |
+| **Хостинг та домен**      | `https://alik532ua.github.io/Alik-vs-Alex/`                          | GitHub Pages (`adapter-static`), fallback `404.html`               |
+| **Префікс сховища**       | `alikvsalex_` (dev: `alikvsalex-dev_`)                               | Суворий фасад у `src/lib/services/storage.ts`                      |
+| **Маршрутизація та i18n** | 2 мови (`uk` типова, `en`), сувора заборона `ru`                     | `src/lib/i18n/game.ts`, `src/lib/i18n/content.ts`                  |
+| **Захист CSP**            | `mode: 'hash'`, повна політика у `svelte.config.js`                  | `svelte.config.js`, `src/csp-hash.test.ts`                         |
+| **Безпека XSS & Storage** | Заборона сирого `{@html}` та неізольованого `localStorage`           | `src/security.test.ts`                                             |
+| **Error Boundary**        | `<svelte:boundary>` + `hooks.client.ts`                              | Захист від застарілих чанків деплою (`reloadOnce`)                 |
+| **Тестування та гейти**   | 16 Vitest сьютів (66 тестів) + Playwright E2E + Axe a11y             | `npm test`, `npm run test:e2e`, `check:build`, `audit:ci`          |
+| **CI/CD Автоматизація**   | Deploy + Lighthouse CI (`lighthouserc.cjs`)                          | `.github/workflows/deploy.yml`                                     |
+
+### Швидкий покажчик ключових рішень:
+
+- **Архітектура рушія**: Детермінований Headless Engine (`TDGameEngine`) відокремлений від рендерера Canvas 2D (ADR 0001).
+- **Аудіо**: Процедурний синтез через Web Audio API (`GameAudioManager`), заощадження 10+ МБ аудіобанків (ADR 0002).
+- **Масштабованість**: Генератор кастомних сценаріїв `customScenarios.ts` для нескінченних хвиль і тактичних комбінацій.
+- **Доступність (a11y)**: Повна клавіатурна сітка (WASD/стрілки), ARIA live region для скрінрідерів, автоматичні тести WCAG 2.2 AA.
+
+---
 
 ## 1. Загальні відомості
 
 - **Назва**: Alik vs Alex (Space Colony Tower Defense)
 - **Опис**: Тактична науково-фантастична 2D-стратегія Tower Defense: захист майстерні колонії від хвиль інопланетних загарбників за допомогою переобладнаного промислового устаткування, бойових інженерів та роботизованих ліній.
-- **Стек**: SvelteKit 3 (`@sveltejs/kit`), Svelte 5 (Runes), TypeScript, Tailwind CSS v4 (`@tailwindcss/vite`), HTML5 Canvas 2D, `@sveltejs/adapter-static`.
+- **Стек**: SvelteKit 3 (`@sveltejs/kit`), Svelte 5 (Runes), TypeScript (`strict: true`), Tailwind CSS v4 (`@tailwindcss/vite`), HTML5 Canvas 2D, `@sveltejs/adapter-static`.
 - **Хостинг**: GitHub Pages (`https://alik532ua.github.io/Alik-vs-Alex/`).
 - **Гілка деплою**: `master` (або `main`).
 
@@ -22,6 +48,7 @@
 - **SITE_BASE**: `/Alik-vs-Alex` (у production-збірці; порожній рядок у локальній розробці)
 - **paths.relative**: `false` (гарантує коректні абсолютні шляхи при SSR/prerender)
 - **paths.origin**: `https://alik532ua.github.io`
+- **Fallback**: `404.html` (налаштовано у `svelte.config.js` для GitHub Pages)
 
 ---
 
@@ -45,9 +72,10 @@
 | `settings_volume`   | `alikvsalex_volume`       | Налаштування гучності                  | Число 0.0 - 1.0       |
 | `loadout_towers`    | `alikvsalex_towers`       | Збережений набір веж                   | JSON масив TowerId    |
 | `loadout_heroes`    | `alikvsalex_heroes`       | Збережений набір героїв                | JSON масив HeroId     |
+| `custom_scenarios`  | `alikvsalex_scenarios`    | Збережені сценарії гравця              | JSON масив сценаріїв  |
 | `stale_reload`      | `alikvsalex_stale_reload` | Захист від циклічного перезавантаження | URL поточної сторінки |
 
-- Прямий доступ до `localStorage` поза фасадом `$lib/services/storage.ts` заборонено (STORAGE-NAMESPACE § 4).
+- Прямий доступ до `localStorage` поза фасадом `$lib/services/storage.ts` заборонено (контролюється `src/security.test.ts`).
 - Метод `storage.clear()` очищує виключно власні ключі за префіксом (STORAGE-NAMESPACE § 3).
 
 ---
@@ -69,8 +97,9 @@
    - **5 спеціалізованих героїв**:
      - `fastener_hero`, `flamer_hero`, `exosuit_hero`, `chemist_hero`, `laser_hero`.
 
-3. **Адаптивна генерація хвиль (`src/lib/game/waves.ts`)**:
+3. **Адаптивна генерація хвиль (`src/lib/game/waves.ts` & `customScenarios.ts`)**:
    - Алгоритм масштабування складності: динамічний розрахунок пулу ворогів, часу спавну та нагород за хвилю.
+   - Підтримка кастомних сценаріїв для масштабування контенту.
 
 4. **Реактивний стан (`src/lib/game/state.svelte.ts`)**:
    - `GameController`: єдине джерело правди для UI та стану екранів (`menu`, `loadout`, `briefing`, `playing`).
@@ -94,9 +123,18 @@
 
 ## 5. Безпека та CSP (SECURITY-v10 & CSP-v10)
 
-- **Режим CSP**: `mode: 'hash'` у `vite.config.ts`.
+- **Режим CSP**: `mode: 'hash'` у `svelte.config.js`.
 - **Інлайн-скрипти**: Всі інлайн-скрипти автоматично хешуються функцією `getInlineScriptHashes()` із нормальною CRLF->LF конвертацією для гарантованої крос-платформної ідентичності.
-- **Відсутність unsafe-inline у script-src**: Усі скрипти або збираються з власних модулів (`'self'`), або входять до дозволеного списку sha256-хешів.
+- **Директиви CSP**:
+  - `default-src: 'self'`
+  - `script-src: 'self' + sha256 hashes`
+  - `style-src: 'self' 'unsafe-inline' https://fonts.googleapis.com`
+  - `font-src: 'self' https://fonts.gstatic.com`
+  - `img-src: 'self' data: blob:`
+  - `connect-src: 'self'`
+  - `object-src: 'none'`
+  - `base-uri: 'self'`
+  - `frame-ancestors: 'none'`
 - **Тестування безпеки**:
   - `src/csp-hash.test.ts`: верифікація цілісності інлайн-скриптів.
   - `src/security.test.ts`: автоматична заборона сирого {@html} та захист ізоляції Web Storage.
@@ -130,11 +168,11 @@
 | `npm run check`       | GATE-SVELTE-CHECK | Сувора перевірка типів TypeScript та синтаксису Svelte 5 Runes через `svelte-check`       |
 | `npm run lint`        | GATE-ESLINT       | Повний лінтинг форматування (Prettier) та коду (ESLint Flat Config)                       |
 | `npm run format`      | —                 | Автоматичне виправлення форматування коду                                                 |
-| `npm test`            | GATE-TEST-RUNNERS | Запуск повного комплексу юніт та E2E тестів                                               |
-| `npm run test:unit`   | GATE-TEST-RUNNERS | Vitest тести (14 файлів, 60+ тестів: симуляція, хвилі, мапи, аудіо, збереження, CSP)      |
-| `npm run test:e2e`    | GATE-A11Y-AXE     | Playwright E2E автоматизовані браузерні тести арени та доступності (`tests/game.spec.ts`) |
+| `npm test`            | GATE-TEST-RUNNERS | Запуск повного комплексу юніт тестів Vitest (16 файлів, 66 тестів)                        |
+| `npm run test:e2e`    | GATE-A11Y-AXE     | Playwright E2E автоматизовані браузерні тести та WCAG 2.2 AA аудит (`tests/a11y.spec.ts`) |
 | `npm run check:build` | GATE-BUILD-OUTPUT | Автоматичний гейт якості зібраного сайту (`build/index.html`, `build/sitemap.xml`)        |
 | `npm run audit:ci`    | GATE-AUDIT        | Строгий автоматичний аудит безпеки npm-пакетів                                            |
+| `lhci autorun`        | GATE-LIGHTHOUSE   | Lighthouse CI аудит продуктивності, доступності (minScore: 0.9), SEO та кращих практик    |
 
 Всі перевірки вбудовані у CI/CD workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml).
 
@@ -166,6 +204,7 @@
 | **STORAGE-NAMESPACE** |     Так     | Префікс `alikvsalex_`, `src/lib/services/storage.ts`        |
 | **ERROR-HANDLING**    |     Так     | `<svelte:boundary>`, stale-build захист у `hooks.client.ts` |
 | **PURE-SIMULATION**   |     Так     | Ізольований детермінований рушій `src/lib/game/engine.ts`   |
+| **LIGHTHOUSE**        |     Так     | `lighthouserc.cjs` з порогами 0.9 для a11y, SEO, best-prac  |
 
 ---
 
@@ -177,6 +216,7 @@
 | **Генерація аудіо**   | Процедурний Web Audio API синтез              | Заощадження 10+ МБ мережевого трафіку на аудіофайлах (ADR 0002)            | 2026-11-02 |
 | **Мовна політика**    | Українська (основна) + Англійська             | Сувора заборона російської мови в коді, текстах та тестах                  | 2026-11-02 |
 | **Ізоляція сховища**  | Префікс `alikvsalex_`                         | Ізоляція на спільному домені `github.io`                                   | 2026-11-02 |
+| **Режим CSP**         | `mode: 'hash'` у `svelte.config.js`           | Суворий захист без dynamic nonce на статичному хостингу                    | 2026-11-21 |
 
 ---
 
