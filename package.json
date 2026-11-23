@@ -1,7 +1,7 @@
 {
 	"name": "alik-vs-alex",
 	"private": true,
-	"version": "0.0.1",
+	"version": "0.0.2",
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
@@ -9,6 +9,7 @@
 		"build": "vite build && node scripts/generate-sitemap.mjs",
 		"bump": "node scripts/bump-version.mjs",
 		"check:build": "node scripts/check-build.mjs",
+		"check:bundle": "node scripts/check-bundle.mjs",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync && husky || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
