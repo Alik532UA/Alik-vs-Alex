@@ -67,7 +67,7 @@
 			<h4
 				class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5"
 			>
-				<Shield size={15} weight="fill" />
+				<Shield size={15} weight="fill" aria-hidden="true" />
 				<span>
 					{t.missionSquad} ({game.selectedTowers.length}/5, {game.selectedHeroes.length}/2)
 				</span>
@@ -99,7 +99,7 @@
 								{hero.name}
 							</div>
 							<div class="text-[11px] text-emerald-400 truncate flex items-center gap-1">
-								<Star size={11} weight="fill" class="shrink-0" />
+								<Star size={11} weight="fill" class="shrink-0" aria-hidden="true" />
 								<span class="truncate">{hero.abilityName}</span>
 							</div>
 						</div>
@@ -135,7 +135,7 @@
 							class="text-[10px] text-amber-400 font-semibold flex items-center justify-center gap-0.5"
 						>
 							<span>{twr.levels[0].cost}</span>
-							<Lightning size={10} weight="fill" />
+							<Lightning size={10} weight="fill" aria-hidden="true" />
 						</div>
 					</div>
 				{/each}

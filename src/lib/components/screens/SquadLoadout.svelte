@@ -79,7 +79,7 @@
 		<span
 			class="text-xs font-bold text-slate-400 uppercase tracking-wider px-2 flex items-center gap-1.5"
 		>
-			<Lightning size={14} weight="fill" class="text-amber-400" />
+			<Lightning size={14} weight="fill" class="text-amber-400" aria-hidden="true" />
 			<span>{t.presetsLabel}</span>
 		</span>
 		<button
@@ -98,7 +98,7 @@
 			class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-xs transition cursor-pointer flex items-center gap-1.5 border border-slate-700 hover:border-amber-400 shadow-sm"
 			title={t.presetRandomTooltip}
 		>
-			<DiceFive size={15} weight="bold" />
+			<DiceFive size={15} weight="bold" aria-hidden="true" />
 			<span>{t.presetRandom}</span>
 		</button>
 		<button
@@ -115,7 +115,7 @@
 				: 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'}"
 			title={t.presetBalanceTooltip}
 		>
-			<Shield size={15} weight="fill" />
+			<Shield size={15} weight="fill" aria-hidden="true" />
 			<span>{t.presetBalance}</span>
 		</button>
 		<button
@@ -132,7 +132,7 @@
 				: 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'}"
 			title={t.presetHeavyTooltip}
 		>
-			<Bomb size={15} weight="fill" />
+			<Bomb size={15} weight="fill" aria-hidden="true" />
 			<span>{t.presetHeavy}</span>
 		</button>
 		<button
@@ -149,7 +149,7 @@
 				: 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'}"
 			title={t.presetControlTooltip}
 		>
-			<Wind size={15} weight="bold" />
+			<Wind size={15} weight="bold" aria-hidden="true" />
 			<span>{t.presetControl}</span>
 		</button>
 		<div class="h-5 w-px bg-slate-800 mx-1"></div>
@@ -162,7 +162,7 @@
 			class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 hover:border-rose-500/60 font-bold text-xs transition cursor-pointer flex items-center gap-1.5"
 			title={t.presetClearTooltip}
 		>
-			<Trash size={15} weight="bold" />
+			<Trash size={15} weight="bold" aria-hidden="true" />
 			<span>{t.presetClear}</span>
 		</button>
 	</div>
@@ -222,7 +222,7 @@
 									title={t.removeFromSquad}
 									class="absolute bottom-2 right-2 z-10 text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 shadow flex items-center gap-1 hover:bg-amber-400 cursor-pointer"
 								>
-									<Check size={11} weight="bold" />
+									<Check size={11} weight="bold" aria-hidden="true" />
 									<span>{t.selectedBadge}</span>
 								</button>
 							{:else}
@@ -242,7 +242,7 @@
 										: 'bg-slate-800 hover:bg-amber-500 text-slate-300 hover:text-slate-950 border border-slate-700'}"
 								>
 									{#if isFull}
-										<Lock size={11} weight="bold" />
+										<Lock size={11} weight="bold" aria-hidden="true" />
 										<span>5/5</span>
 									{:else}
 										<span>+</span>
@@ -267,7 +267,7 @@
 										class="text-[11px] px-1.5 py-0.5 rounded bg-slate-900 font-bold shrink-0 text-amber-400 flex items-center gap-0.5"
 									>
 										<span>{tItem.levels[0].cost}</span>
-										<Lightning size={11} weight="fill" />
+										<Lightning size={11} weight="fill" aria-hidden="true" />
 									</span>
 								</div>
 								<p class="text-[11px] text-slate-400 mt-1 line-clamp-1">{tItem.role}</p>
@@ -329,7 +329,7 @@
 									title={t.removeFromSquad}
 									class="absolute bottom-2 right-2 z-10 text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 shadow flex items-center gap-1 hover:bg-emerald-400 cursor-pointer"
 								>
-									<Check size={11} weight="bold" />
+									<Check size={11} weight="bold" aria-hidden="true" />
 									<span>{t.inSquad}</span>
 								</button>
 							{:else}
@@ -349,7 +349,7 @@
 										: 'bg-slate-800 hover:bg-emerald-500 text-slate-300 hover:text-slate-950 border border-slate-700'}"
 								>
 									{#if isFull}
-										<Lock size={11} weight="bold" />
+										<Lock size={11} weight="bold" aria-hidden="true" />
 										<span>2/2</span>
 									{:else}
 										<span>+</span>
@@ -371,7 +371,12 @@
 								<div
 									class="mt-1 text-[11px] text-emerald-300 font-semibold truncate flex items-center gap-1"
 								>
-									<Star size={11} weight="fill" class="shrink-0 text-emerald-400" />
+									<Star
+										size={11}
+										weight="fill"
+										class="shrink-0 text-emerald-400"
+										aria-hidden="true"
+									/>
 									<span class="truncate">{h.abilityName}</span>
 								</div>
 							</div>
@@ -391,21 +396,21 @@
 						<span
 							class="text-xs font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5"
 						>
-							<MagnifyingGlass size={15} weight="bold" />
+							<MagnifyingGlass size={15} weight="bold" aria-hidden="true" />
 							<span>{t.heroInspectorTitle}</span>
 						</span>
 						{#if inSquad}
 							<span
 								class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1"
 							>
-								<Check size={11} weight="bold" />
+								<Check size={11} weight="bold" aria-hidden="true" />
 								<span>{t.inSquad}</span>
 							</span>
 						{:else if squadFull}
 							<span
 								class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1"
 							>
-								<Lock size={11} weight="bold" />
+								<Lock size={11} weight="bold" aria-hidden="true" />
 								<span>{t.squadFullHero}</span>
 							</span>
 						{:else}
@@ -441,28 +446,28 @@
 						<div class="p-2 rounded-lg bg-slate-900 border border-slate-800/80">
 							<span class="text-slate-400 text-[10px] block">{t.heroStatsHp}</span>
 							<span class="font-bold text-rose-400 flex items-center gap-1">
-								<Heart size={14} weight="fill" />
+								<Heart size={14} weight="fill" aria-hidden="true" />
 								<span>{inspectedHero.hp}</span>
 							</span>
 						</div>
 						<div class="p-2 rounded-lg bg-slate-900 border border-slate-800/80">
 							<span class="text-slate-400 text-[10px] block">{t.heroStatsDamage}</span>
 							<span class="font-bold text-amber-300 flex items-center gap-1">
-								<Sword size={14} weight="fill" />
+								<Sword size={14} weight="fill" aria-hidden="true" />
 								<span>{inspectedHero.damage}</span>
 							</span>
 						</div>
 						<div class="p-2 rounded-lg bg-slate-900 border border-slate-800/80">
 							<span class="text-slate-400 text-[10px] block">{t.heroStatsRange}</span>
 							<span class="font-bold text-sky-300 flex items-center gap-1">
-								<Target size={14} weight="bold" />
+								<Target size={14} weight="bold" aria-hidden="true" />
 								<span>{inspectedHero.range}px</span>
 							</span>
 						</div>
 						<div class="p-2 rounded-lg bg-slate-900 border border-slate-800/80">
 							<span class="text-slate-400 text-[10px] block">{t.heroStatsCooldown}</span>
 							<span class="font-bold text-purple-300 flex items-center gap-1">
-								<Timer size={14} weight="bold" />
+								<Timer size={14} weight="bold" aria-hidden="true" />
 								<span>{inspectedHero.abilityCooldown}{t.secondsSuffix}</span>
 							</span>
 						</div>
@@ -471,7 +476,7 @@
 					<!-- Complete Uncut Ability Description -->
 					<div class="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
 						<div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
-							<Star size={14} weight="fill" />
+							<Star size={14} weight="fill" aria-hidden="true" />
 							<span>{inspectedHero.abilityName}</span>
 						</div>
 						<p class="text-xs text-slate-300 leading-relaxed">
@@ -490,7 +495,7 @@
 								}}
 								class="w-full py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5"
 							>
-								<X size={14} weight="bold" />
+								<X size={14} weight="bold" aria-hidden="true" />
 								<span>{t.removeFromSquad}</span>
 							</button>
 						{:else if squadFull}
@@ -521,21 +526,21 @@
 						<span
 							class="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5"
 						>
-							<MagnifyingGlass size={15} weight="bold" />
+							<MagnifyingGlass size={15} weight="bold" aria-hidden="true" />
 							<span>{t.towerInspectorTitle}</span>
 						</span>
 						{#if inSquad}
 							<span
 								class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1"
 							>
-								<Check size={11} weight="bold" />
+								<Check size={11} weight="bold" aria-hidden="true" />
 								<span>{t.selectedBadge}</span>
 							</span>
 						{:else if squadFull}
 							<span
 								class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 flex items-center gap-1"
 							>
-								<Lock size={11} weight="bold" />
+								<Lock size={11} weight="bold" aria-hidden="true" />
 								<span>{t.squadFullTower}</span>
 							</span>
 						{:else}
@@ -606,7 +611,7 @@
 								}}
 								class="w-full py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5"
 							>
-								<X size={14} weight="bold" />
+								<X size={14} weight="bold" aria-hidden="true" />
 								<span>{t.removeFromSquad}</span>
 							</button>
 						{:else if squadFull}
@@ -638,7 +643,7 @@
 		<div class="text-xs">
 			{#if game.selectedTowers.length === 0 || game.selectedHeroes.length === 0}
 				<span class="text-rose-400 font-semibold flex items-center gap-1.5">
-					<Warning size={16} weight="fill" />
+					<Warning size={16} weight="fill" aria-hidden="true" />
 					{#if game.selectedTowers.length === 0 && game.selectedHeroes.length === 0}
 						{t.needMoreUnits}
 					{:else if game.selectedTowers.length === 0}
@@ -649,7 +654,7 @@
 				</span>
 			{:else if game.selectedTowers.length < 5 || game.selectedHeroes.length < 2}
 				<span class="text-amber-300 font-semibold flex items-center gap-1.5">
-					<Lightning size={16} weight="fill" />
+					<Lightning size={16} weight="fill" aria-hidden="true" />
 					<span>
 						{t.challengeSquadNotice
 							.replace('{towers}', String(game.selectedTowers.length))
@@ -658,7 +663,7 @@
 				</span>
 			{:else}
 				<span class="text-emerald-400 font-semibold flex items-center gap-1.5">
-					<Check size={16} weight="bold" />
+					<Check size={16} weight="bold" aria-hidden="true" />
 					<span>{t.readyToDeploy}</span>
 				</span>
 			{/if}

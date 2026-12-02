@@ -82,7 +82,7 @@
 						class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs cursor-pointer flex items-center justify-center"
 						aria-label={t.closeModal}
 					>
-						<X size={15} weight="bold" />
+						<X size={15} weight="bold" aria-hidden="true" />
 					</button>
 				</div>
 			</div>
@@ -154,7 +154,7 @@
 											</span>
 											<span class="text-xs font-bold text-slate-300 flex items-center gap-0.5">
 												<span>{lvl.cost}</span>
-												<Lightning size={11} weight="fill" />
+												<Lightning size={11} weight="fill" aria-hidden="true" />
 											</span>
 										</div>
 
@@ -232,7 +232,7 @@
 											<span>{t.armorLabel}: {Math.round(e.armor * 100)}%</span>
 											<span class="text-amber-400 flex items-center gap-0.5">
 												<span>+{e.reward}</span>
-												<Lightning size={11} weight="fill" />
+												<Lightning size={11} weight="fill" aria-hidden="true" />
 											</span>
 										</div>
 									</div>
@@ -244,25 +244,25 @@
 								>
 									{#if e.canJump}
 										<div class="text-amber-300 truncate flex items-center gap-1">
-											<Sparkle size={11} weight="fill" class="shrink-0" />
+											<Sparkle size={11} weight="fill" class="shrink-0" aria-hidden="true" />
 											<span class="truncate">{t.jumpTrait}</span>
 										</div>
 									{/if}
 									{#if e.spawnsOnDeath}
 										<div class="text-rose-300 truncate flex items-center gap-1">
-											<Sparkle size={11} weight="fill" class="shrink-0" />
+											<Sparkle size={11} weight="fill" class="shrink-0" aria-hidden="true" />
 											<span class="truncate">{t.spawnsOnDeathTrait}</span>
 										</div>
 									{/if}
 									{#if e.periodicSpawn}
 										<div class="text-purple-300 truncate flex items-center gap-1">
-											<Sparkle size={11} weight="fill" class="shrink-0" />
+											<Sparkle size={11} weight="fill" class="shrink-0" aria-hidden="true" />
 											<span class="truncate">{t.periodicSpawnTrait}</span>
 										</div>
 									{/if}
 									{#if e.shieldAuraRadius}
 										<div class="text-cyan-300 truncate flex items-center gap-1">
-											<Shield size={11} weight="fill" class="shrink-0" />
+											<Shield size={11} weight="fill" class="shrink-0" aria-hidden="true" />
 											<span class="truncate">{t.shieldAuraTrait}</span>
 										</div>
 									{/if}
@@ -312,7 +312,7 @@
 									class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 min-h-[96px] flex flex-col justify-between"
 								>
 									<div class="text-xs font-bold text-emerald-400 flex items-center gap-1">
-										<Star size={11} weight="fill" class="shrink-0" />
+										<Star size={11} weight="fill" class="shrink-0" aria-hidden="true" />
 										<span class="truncate">{h.abilityName}</span>
 									</div>
 									<p class="text-[11px] text-slate-400 leading-tight mt-1">{h.abilityDesc}</p>

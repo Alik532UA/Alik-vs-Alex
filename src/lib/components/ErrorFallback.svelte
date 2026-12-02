@@ -18,7 +18,7 @@
 		<div
 			class="w-14 h-14 mx-auto mb-4 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold"
 		>
-			<Warning size={28} weight="fill" />
+			<Warning size={28} weight="fill" aria-hidden="true" />
 		</div>
 		<h2 class="text-xl font-bold mb-2">Системний збій колонії</h2>
 		<p class="text-sm text-slate-300 mb-6">

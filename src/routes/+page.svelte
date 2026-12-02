@@ -481,7 +481,7 @@
 						: 'text-slate-400 hover:text-white'}"
 					title="Українська"
 				>
-					<Globe size={13} weight={game.locale === 'uk' ? 'fill' : 'regular'} />
+					<Globe size={13} weight={game.locale === 'uk' ? 'fill' : 'regular'} aria-hidden="true" />
 					<span>UA</span>
 				</button>
 				<button
@@ -493,7 +493,7 @@
 						: 'text-slate-400 hover:text-white'}"
 					title="English"
 				>
-					<Globe size={13} weight={game.locale === 'en' ? 'fill' : 'regular'} />
+					<Globe size={13} weight={game.locale === 'en' ? 'fill' : 'regular'} aria-hidden="true" />
 					<span>EN</span>
 				</button>
 			</div>
@@ -503,7 +503,7 @@
 				onclick={() => (encyclopediaOpen = true)}
 				class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-amber-400 font-bold transition cursor-pointer flex items-center gap-1.5 shadow-sm"
 			>
-				<BookOpen size={16} weight="bold" />
+				<BookOpen size={16} weight="bold" aria-hidden="true" />
 				<span class="hidden sm:inline">{t.manualBtn}</span>
 			</button>
 		</div>
@@ -525,15 +525,15 @@
 			>
 				<div class="flex items-center gap-5">
 					<div class="text-sm font-bold text-rose-400 flex items-center gap-1.5">
-						<Heart size={18} weight="fill" />
+						<Heart size={18} weight="fill" aria-hidden="true" />
 						<span>{t.hudLives}: <span class="text-lg">{game.lives}</span></span>
 					</div>
 					<div class="text-sm font-bold text-amber-400 flex items-center gap-1.5">
-						<Lightning size={18} weight="fill" />
+						<Lightning size={18} weight="fill" aria-hidden="true" />
 						<span>{t.hudScrap}: <span class="text-lg">{game.currency}</span></span>
 					</div>
 					<div class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
-						<Waves size={18} weight="bold" />
+						<Waves size={18} weight="bold" aria-hidden="true" />
 						<span>
 							{t.hudWave}:
 							<span class="text-lg">{game.currentWave} / {game.totalWaves}</span>
@@ -546,11 +546,11 @@
 						onclick={() => engine.callNextWave(true)}
 						class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-500 text-amber-300 hover:bg-amber-500/30 text-xs font-bold cursor-pointer flex items-center gap-1.5"
 					>
-						<Bell size={14} weight="fill" />
+						<Bell size={14} weight="fill" aria-hidden="true" />
 						<span>
 							{t.earlyWaveBtn} (+{game.mission.waves[game.currentWave]?.earlyCallBonus ?? 0}
 						</span>
-						<Lightning size={11} weight="fill" />
+						<Lightning size={11} weight="fill" aria-hidden="true" />
 						<span>)</span>
 						{#if !game.waveActive}<span>
 								({Math.ceil(game.nextWaveCountdown)}{t.secondsSuffix})
@@ -566,10 +566,10 @@
 							: 'bg-slate-800 border-slate-700'}"
 					>
 						{#if game.isPaused}
-							<Play size={13} weight="fill" />
+							<Play size={13} weight="fill" aria-hidden="true" />
 							<span>{t.resume}</span>
 						{:else}
-							<Pause size={13} weight="fill" />
+							<Pause size={13} weight="fill" aria-hidden="true" />
 							<span>{t.tacticalPause}</span>
 						{/if}
 					</button>
@@ -582,16 +582,18 @@
 					<button
 						onclick={() => (encyclopediaOpen = true)}
 						class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-amber-300 cursor-pointer flex items-center justify-center"
+						aria-label={t.encyclopediaTitle}
 						title={t.encyclopediaTitle}
 					>
-						<BookOpen size={15} weight="bold" />
+						<BookOpen size={15} weight="bold" aria-hidden="true" />
 					</button>
 					<button
 						onclick={() => (game.editorMode = !game.editorMode)}
 						class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-400 cursor-pointer flex items-center gap-1"
+						aria-label={t.editorTooltip}
 						title={t.editorTooltip}
 					>
-						<Wrench size={14} weight="bold" />
+						<Wrench size={14} weight="bold" aria-hidden="true" />
 						{#if game.editorMode}
 							<span>{t.editorOn}</span>
 						{/if}
@@ -639,9 +641,9 @@
 						>
 							{#if game.outcome === 'victory'}
 								<div class="flex justify-center items-center gap-2 text-amber-400">
-									<Star size={36} weight="fill" />
-									<Star size={44} weight="fill" />
-									<Star size={36} weight="fill" />
+									<Star size={36} weight="fill" aria-hidden="true" />
+									<Star size={44} weight="fill" aria-hidden="true" />
+									<Star size={36} weight="fill" aria-hidden="true" />
 								</div>
 								<h3 class="text-3xl font-extrabold text-emerald-400">{t.victoryTitle}</h3>
 								<p class="text-slate-300 text-sm">
@@ -727,7 +729,7 @@
 										{cfg.abilityName} ({Math.ceil(h.abilityCooldownTimer)}{t.secondsSuffix})
 									</span>
 								{:else}
-									<Star size={11} weight="fill" />
+									<Star size={11} weight="fill" aria-hidden="true" />
 									<span>{cfg.abilityName}</span>
 								{/if}
 							</button>
@@ -766,7 +768,7 @@
 											</div>
 											<div class="text-[11px] text-amber-400 font-bold flex items-center gap-0.5">
 												<span>{twr.levels[0].cost}</span>
-												<Lightning size={11} weight="fill" />
+												<Lightning size={11} weight="fill" aria-hidden="true" />
 											</div>
 										</div>
 									</button>
@@ -818,7 +820,7 @@
 											/>
 											<span class="flex items-center gap-1">
 												<span>{t.upgradeTowerTo} L{existing.level + 1} ({nextStats.cost}</span>
-												<Lightning size={11} weight="fill" />
+												<Lightning size={11} weight="fill" aria-hidden="true" />
 												<span>)</span>
 											</span>
 										</button>
@@ -836,7 +838,12 @@
 					{:else}
 						<div class="text-xs text-slate-400 flex items-center justify-between h-full gap-2">
 							<div class="flex items-center gap-1.5">
-								<Lightbulb size={16} weight="fill" class="text-amber-400 shrink-0" />
+								<Lightbulb
+									size={16}
+									weight="fill"
+									class="text-amber-400 shrink-0"
+									aria-hidden="true"
+								/>
 								<span>{t.slotInstructionHint}</span>
 							</div>
 							{#if game.editorMode}

@@ -31,6 +31,12 @@ export default defineConfig(
 		}
 	},
 	{
+		files: ['**/*.cjs'],
+		rules: {
+			'@typescript-eslint/no-require-imports': 'off'
+		}
+	},
+	{
 		files: ['**/*.svelte', '**/*.svelte.ts', '**/*.ts'],
 		languageOptions: {
 			parserOptions: {

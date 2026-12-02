@@ -37,22 +37,22 @@
 				{t.district1Desc}
 			</p>
 		</div>
-		<div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700 opacity-60">
-			<div class="text-xs text-slate-400 font-bold">{t.missionsLabel} 06–10</div>
-			<div class="font-bold text-lg mt-1">{t.district2Name}</div>
-			<p class="text-xs text-slate-400 mt-1">{t.district2Desc}</p>
+		<div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700/80">
+			<div class="text-xs text-slate-300 font-bold">{t.missionsLabel} 06–10</div>
+			<div class="font-bold text-lg text-slate-300 mt-1">{t.district2Name}</div>
+			<p class="text-xs text-slate-300 mt-1">{t.district2Desc}</p>
 		</div>
-		<div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700 opacity-60">
-			<div class="text-xs text-slate-400 font-bold">{t.missionsLabel} 11–15</div>
-			<div class="font-bold text-lg mt-1">{t.district3Name}</div>
-			<p class="text-xs text-slate-400 mt-1">
+		<div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700/80">
+			<div class="text-xs text-slate-300 font-bold">{t.missionsLabel} 11–15</div>
+			<div class="font-bold text-lg text-slate-300 mt-1">{t.district3Name}</div>
+			<p class="text-xs text-slate-300 mt-1">
 				{t.district3Desc}
 			</p>
 		</div>
-		<div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700 opacity-60">
-			<div class="text-xs text-slate-400 font-bold">{t.missionsLabel} 16–20</div>
-			<div class="font-bold text-lg mt-1">{t.district4Name}</div>
-			<p class="text-xs text-slate-400 mt-1">{t.district4Desc}</p>
+		<div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700/80">
+			<div class="text-xs text-slate-300 font-bold">{t.missionsLabel} 16–20</div>
+			<div class="font-bold text-lg text-slate-300 mt-1">{t.district4Name}</div>
+			<p class="text-xs text-slate-300 mt-1">{t.district4Desc}</p>
 		</div>
 	</div>
 
