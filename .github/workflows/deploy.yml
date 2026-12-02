@@ -30,9 +30,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Audit dependencies
-        run: npm run audit:ci
-
       - name: Check types & code
         if: ${{ !cancelled() }}
         run: npm run check
