@@ -260,9 +260,9 @@
 							</div>
 							<div class="pr-12">
 								<div class="flex items-center justify-between gap-1">
-									<span class="font-bold text-xs truncate" style="color: {tItem.color}"
-										>{tItem.name}</span
-									>
+									<span class="font-bold text-xs truncate" style="color: {tItem.color}">
+										{tItem.name}
+									</span>
 									<span
 										class="text-[11px] px-1.5 py-0.5 rounded bg-slate-900 font-bold shrink-0 text-amber-400 flex items-center gap-0.5"
 									>
@@ -566,9 +566,9 @@
 						</div>
 						<div class="text-[11px] text-slate-500 mt-1">
 							{t.targetLabel}:
-							<span class="font-bold text-slate-300"
-								>{getTargetDomainLabel(inspectedTower.targetDomain, game.locale)}</span
-							>
+							<span class="font-bold text-slate-300">
+								{getTargetDomainLabel(inspectedTower.targetDomain, game.locale)}
+							</span>
 						</div>
 					</div>
 

@@ -459,9 +459,9 @@
 	<!-- Global Top Utility Bar with Language Switcher (UA / EN) -->
 	<header class="w-full max-w-6xl flex items-center justify-between py-2 px-1 mb-2 text-xs">
 		<div class="flex items-center gap-2">
-			<span class="font-extrabold text-amber-400 tracking-wider uppercase text-sm"
-				>Alik vs Alex</span
-			>
+			<span class="font-extrabold text-amber-400 tracking-wider uppercase text-sm">
+				Alik vs Alex
+			</span>
 			<span class="text-slate-500 hidden sm:inline">•</span>
 			<span class="text-slate-400 hidden sm:inline">{t.subtitle}</span>
 		</div>
@@ -534,10 +534,10 @@
 					</div>
 					<div class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
 						<Waves size={18} weight="bold" />
-						<span
-							>{t.hudWave}:
-							<span class="text-lg">{game.currentWave} / {game.totalWaves}</span></span
-						>
+						<span>
+							{t.hudWave}:
+							<span class="text-lg">{game.currentWave} / {game.totalWaves}</span>
+						</span>
 					</div>
 				</div>
 
@@ -547,13 +547,14 @@
 						class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-500 text-amber-300 hover:bg-amber-500/30 text-xs font-bold cursor-pointer flex items-center gap-1.5"
 					>
 						<Bell size={14} weight="fill" />
-						<span
-							>{t.earlyWaveBtn} (+{game.mission.waves[game.currentWave]?.earlyCallBonus ?? 0}</span
-						>
+						<span>
+							{t.earlyWaveBtn} (+{game.mission.waves[game.currentWave]?.earlyCallBonus ?? 0}
+						</span>
 						<Lightning size={11} weight="fill" />
 						<span>)</span>
-						{#if !game.waveActive}<span>({Math.ceil(game.nextWaveCountdown)}{t.secondsSuffix})</span
-							>{/if}
+						{#if !game.waveActive}<span>
+								({Math.ceil(game.nextWaveCountdown)}{t.secondsSuffix})
+							</span>{/if}
 					</button>
 				{/if}
 
@@ -598,8 +599,9 @@
 					<button
 						onclick={() => (game.screen = 'menu')}
 						class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-400 cursor-pointer"
-						>{t.menuBtn}</button
 					>
+						{t.menuBtn}
+					</button>
 				</div>
 			</div>
 
@@ -655,13 +657,15 @@
 								<button
 									onclick={launchBattle}
 									class="px-6 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold cursor-pointer"
-									>{t.restart}</button
 								>
+									{t.restart}
+								</button>
 								<button
 									onclick={() => (game.screen = 'menu')}
 									class="px-6 py-2.5 rounded-xl bg-slate-800 font-bold cursor-pointer"
-									>{t.toMenuBtn}</button
 								>
+									{t.toMenuBtn}
+								</button>
 							</div>
 						</div>
 					</div>
@@ -719,9 +723,9 @@
 								class="mt-2 w-full py-1 rounded bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 text-[11px] font-bold disabled:opacity-40 cursor-pointer truncate flex items-center justify-center gap-1"
 							>
 								{#if h.abilityCooldownTimer > 0}
-									<span
-										>{cfg.abilityName} ({Math.ceil(h.abilityCooldownTimer)}{t.secondsSuffix})</span
-									>
+									<span>
+										{cfg.abilityName} ({Math.ceil(h.abilityCooldownTimer)}{t.secondsSuffix})
+									</span>
 								{:else}
 									<Star size={11} weight="fill" />
 									<span>{cfg.abilityName}</span>
@@ -790,9 +794,10 @@
 											style="color: {cfg.color}"
 										>
 											<span>{cfg.name}</span>
-											<span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-200"
-												>{t.levelLabel} {existing.level}/4</span
-											>
+											<span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-200">
+												{t.levelLabel}
+												{existing.level}/4
+											</span>
 										</div>
 										<p class="text-xs text-slate-400 mt-0.5">{currStats.description}</p>
 									</div>

@@ -68,9 +68,9 @@
 				class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5"
 			>
 				<Shield size={15} weight="fill" />
-				<span
-					>{t.missionSquad} ({game.selectedTowers.length}/5, {game.selectedHeroes.length}/2)</span
-				>
+				<span>
+					{t.missionSquad} ({game.selectedTowers.length}/5, {game.selectedHeroes.length}/2)
+				</span>
 			</h4>
 		</div>
 

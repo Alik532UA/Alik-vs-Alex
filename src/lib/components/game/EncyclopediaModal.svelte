@@ -121,9 +121,9 @@
 								<h4 class="text-xl font-bold" style="color: {curTower.color}">{curTower.name}</h4>
 								<p class="text-xs text-slate-400">
 									{curTower.role} • {t.targetLabel}:
-									<span class="text-amber-300 font-semibold"
-										>{getTargetDomainLabel(curTower.targetDomain, game.locale)}</span
-									>
+									<span class="text-amber-300 font-semibold">
+										{getTargetDomainLabel(curTower.targetDomain, game.locale)}
+									</span>
 								</p>
 							</div>
 						</div>
@@ -148,9 +148,10 @@
 
 										<!-- Fixed Level Header -->
 										<div class="flex justify-between items-center h-6 mb-1">
-											<span class="text-xs font-bold text-amber-400"
-												>{t.levelLabel} {lvl.level}</span
-											>
+											<span class="text-xs font-bold text-amber-400">
+												{t.levelLabel}
+												{lvl.level}
+											</span>
 											<span class="text-xs font-bold text-slate-300 flex items-center gap-0.5">
 												<span>{lvl.cost}</span>
 												<Lightning size={11} weight="fill" />
@@ -166,9 +167,9 @@
 												{#if lvl.damage > 0}
 													<span>{t.towerDamage}: {lvl.damage}</span>
 												{:else if lvl.unitDamage !== undefined && lvl.unitDamage > 0}
-													<span class="text-sky-300 font-bold"
-														>{t.robotDamage}: {lvl.unitDamage}</span
-													>
+													<span class="text-sky-300 font-bold">
+														{t.robotDamage}: {lvl.unitDamage}
+													</span>
 												{/if}
 											</div>
 											{#if lvl.unitHp !== undefined && lvl.unitHp > 1}
@@ -211,9 +212,9 @@
 
 									<!-- Fixed Name & Domain Badge -->
 									<div class="flex justify-between items-center h-6 mb-1">
-										<span class="font-bold text-xs truncate mr-1" style="color: {e.color}"
-											>{e.name}</span
-										>
+										<span class="font-bold text-xs truncate mr-1" style="color: {e.color}">
+											{e.name}
+										</span>
 										<span
 											class="text-[10px] px-1.5 py-0.5 rounded bg-slate-900 text-slate-300 shrink-0"
 										>
