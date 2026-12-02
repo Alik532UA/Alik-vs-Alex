@@ -19,7 +19,7 @@ const mount = (() => {
 })();
 
 const dir = mount ? STAGE : BUILD;
-const path = mount ? `/${mount}/index.html` : '/';
+const path = mount ? `/${mount}/` : '/';
 
 if (mount) {
 	rmSync(STAGE, { recursive: true, force: true });
