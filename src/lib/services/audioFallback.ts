@@ -4,15 +4,15 @@
  * or when Web Audio API is restricted/unavailable.
  */
 
-export type SoundEvent = 
-	| 'TOWER_PLACE' 
-	| 'TOWER_UPGRADE' 
-	| 'TOWER_SELL' 
-	| 'ENEMY_HIT' 
-	| 'ENEMY_DEATH' 
-	| 'BASE_DAMAGE' 
-	| 'WAVE_START' 
-	| 'VICTORY' 
+export type SoundEvent =
+	| 'TOWER_PLACE'
+	| 'TOWER_UPGRADE'
+	| 'TOWER_SELL'
+	| 'ENEMY_HIT'
+	| 'ENEMY_DEATH'
+	| 'BASE_DAMAGE'
+	| 'WAVE_START'
+	| 'VICTORY'
 	| 'DEFEAT'
 	| 'UI_CLICK';
 

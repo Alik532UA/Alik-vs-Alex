@@ -31,7 +31,10 @@ export class ScenarioRegistry {
 	register(metadata: ScenarioMetadata, scenario: CustomLevelDefinition): boolean {
 		const validation = this.validateScenario(scenario);
 		if (!validation.valid) {
-			console.error(`[ScenarioRegistry] Failed to register scenario ${metadata.id}:`, validation.errors);
+			console.error(
+				`[ScenarioRegistry] Failed to register scenario ${metadata.id}:`,
+				validation.errors
+			);
 			return false;
 		}
 
@@ -105,11 +108,14 @@ export class ScenarioRegistry {
 	 */
 	calculateDifficultyMultiplier(waveIndex: number, baseMultiplier: number = 1.0): number {
 		if (waveIndex <= 0) return baseMultiplier;
-		const growthFactor = 1 + (Math.log10(waveIndex + 1) * 0.4) + (waveIndex * 0.05);
+		const growthFactor = 1 + Math.log10(waveIndex + 1) * 0.4 + waveIndex * 0.05;
 		return Math.round(baseMultiplier * growthFactor * 100) / 100;
 	}
 
-	scaleScenarioDifficulty(scenario: CustomLevelDefinition, waveIndex: number): CustomLevelDefinition {
+	scaleScenarioDifficulty(
+		scenario: CustomLevelDefinition,
+		waveIndex: number
+	): CustomLevelDefinition {
 		const multiplier = this.calculateDifficultyMultiplier(waveIndex);
 		return {
 			...scenario,

@@ -11,17 +11,17 @@
 > [!NOTE]
 > Цей розділ є головним вказівником для автономних AI-агентів (LLM). Використовуйте його як Single Source of Truth для миттєвої навігації без потреби парсити весь детальний інженерний контекст.
 
-| Параметр / Інваріант      | Значення                                                             | Локація у коді / Примітка                                          |
-| :------------------------ | :------------------------------------------------------------------- | :----------------------------------------------------------------- |
-| **Стек**                  | SvelteKit 3 + Svelte 5 (Runes) + TypeScript (`strict: true`) + TW v4 | [package.json](package.json), [vite.config.ts](vite.config.ts)     |
-| **Хостинг та домен**      | `https://alik532ua.github.io/Alik-vs-Alex/`                          | GitHub Pages (`adapter-static`), fallback `404.html`               |
-| **Префікс сховища**       | `alikvsalex_` (dev: `alikvsalex-dev_`)                               | Суворий фасад у `src/lib/services/storage.ts`                      |
-| **Маршрутизація та i18n** | 2 мови (`uk` типова, `en`), сувора заборона `ru`                     | `src/lib/i18n/game.ts`, `src/lib/i18n/content.ts`                  |
-| **Захист CSP**            | `mode: 'hash'`, повна політика у `vite.config.ts`                    | `vite.config.ts`, `src/csp-hash.test.ts`                           |
-| **Безпека XSS & Storage** | Заборона сирого `{@html}` та неізольованого `localStorage`           | `src/security.test.ts`                                             |
-| **Error Boundary**        | `<svelte:boundary>` + `hooks.client.ts`                              | Захист від застарілих чанків деплою (`reloadOnce`)                 |
-| **Тестування та гейти**   | 19 Vitest сьютів (78+ тестів) + Playwright E2E + Axe a11y            | `npm test`, `npm run test:e2e`, `check:build`, `audit:ci`          |
-| **CI/CD Автоматизація**   | Deploy + Lighthouse CI + Bundle Budgets                              | `.github/workflows/deploy.yml`, `lighthouse.yml`, `budgets.yml`    |
+| Параметр / Інваріант      | Значення                                                             | Локація у коді / Примітка                                       |
+| :------------------------ | :------------------------------------------------------------------- | :-------------------------------------------------------------- |
+| **Стек**                  | SvelteKit 3 + Svelte 5 (Runes) + TypeScript (`strict: true`) + TW v4 | [package.json](package.json), [vite.config.ts](vite.config.ts)  |
+| **Хостинг та домен**      | `https://alik532ua.github.io/Alik-vs-Alex/`                          | GitHub Pages (`adapter-static`), fallback `404.html`            |
+| **Префікс сховища**       | `alikvsalex_` (dev: `alikvsalex-dev_`)                               | Суворий фасад у `src/lib/services/storage.ts`                   |
+| **Маршрутизація та i18n** | 2 мови (`uk` типова, `en`), сувора заборона `ru`                     | `src/lib/i18n/game.ts`, `src/lib/i18n/content.ts`               |
+| **Захист CSP**            | `mode: 'hash'`, повна політика у `vite.config.ts`                    | `vite.config.ts`, `src/csp-hash.test.ts`                        |
+| **Безпека XSS & Storage** | Заборона сирого `{@html}` та неізольованого `localStorage`           | `src/security.test.ts`                                          |
+| **Error Boundary**        | `<svelte:boundary>` + `hooks.client.ts`                              | Захист від застарілих чанків деплою (`reloadOnce`)              |
+| **Тестування та гейти**   | 19 Vitest сьютів (78+ тестів) + Playwright E2E + Axe a11y            | `npm test`, `npm run test:e2e`, `check:build`, `audit:ci`       |
+| **CI/CD Автоматизація**   | Deploy + Lighthouse CI + Bundle Budgets                              | `.github/workflows/deploy.yml`, `lighthouse.yml`, `budgets.yml` |
 
 ### Швидкий покажчик ключових рішень:
 
@@ -147,9 +147,9 @@
 - **Межа помилок Svelte 5 (`<svelte:boundary>`)**:
   - Інтерфейс у `src/routes/+layout.svelte` захищено компонентом `ErrorFallback.svelte`.
 - **Матриця обробки відмов (Failure Matrix)**:
-  - *Заблокований Web Audio Context*: аудіо-шина `AudioEventBus` глушить подію і повертає `false` замість падіння гри.
-  - *Переповнення LocalStorage*: фасад `storage.ts` перехоплює `QuotaExceededError`, скидає найстаріші логи та зберігає критичний стан гри.
-  - *Пошкоджений кастомний сценарій*: `ScenarioRegistry.validateScenario()` відхиляє мапу до старту матчу з виведенням зрозумілої помилки.
+  - _Заблокований Web Audio Context_: аудіо-шина `AudioEventBus` глушить подію і повертає `false` замість падіння гри.
+  - _Переповнення LocalStorage_: фасад `storage.ts` перехоплює `QuotaExceededError`, скидає найстаріші логи та зберігає критичний стан гри.
+  - _Пошкоджений кастомний сценарій_: `ScenarioRegistry.validateScenario()` відхиляє мапу до старту матчу з виведенням зрозумілої помилки.
 
 ---
 
@@ -163,19 +163,20 @@
 
 ## 8. Політика перевірок, тестування та гейтів якості (CODE-QUALITY-v10)
 
-| Команда                 | Гейт canon.json   | Опис перевірки                                                                            |
-| :---------------------- | :---------------- | :---------------------------------------------------------------------------------------- |
-| `npm run check`         | GATE-SVELTE-CHECK | Сувора перевірка типів TypeScript та синтаксису Svelte 5 Runes через `svelte-check`       |
-| `npm run lint`          | GATE-ESLINT       | Повний лінтинг форматування (Prettier) та коду (ESLint Flat Config)                       |
-| `npm run format`        | —                 | Автоматичне виправлення форматування коду                                                 |
-| `npm test`              | GATE-TEST-RUNNERS | Запуск повного комплексу юніт тестів Vitest (19 файлів, 78+ тестів)                       |
-| `npm run test:e2e`      | GATE-A11Y-AXE     | Playwright E2E автоматизовані браузерні тести та WCAG 2.2 AA аудит (`tests/a11y.spec.ts`) |
-| `npm run check:build`   | GATE-BUILD-OUTPUT | Автоматичний гейт якості зібраного сайту (`build/index.html`, `build/sitemap.xml`)        |
-| `npm run check:bundle`  | GATE-BUNDLE-BUDGET| Контроль ваги згенерованого JS бандлу (<160 KB gzip) та CSS (<50 KB gzip)                 |
-| `npm run audit:ci`      | GATE-AUDIT        | Строгий автоматичний аудит безпеки npm-пакетів                                            |
-| `lhci autorun`          | GATE-LIGHTHOUSE   | Lighthouse CI аудит продуктивності, доступності (minScore: 0.9), SEO та кращих практик    |
+| Команда                | Гейт canon.json    | Опис перевірки                                                                            |
+| :--------------------- | :----------------- | :---------------------------------------------------------------------------------------- |
+| `npm run check`        | GATE-SVELTE-CHECK  | Сувора перевірка типів TypeScript та синтаксису Svelte 5 Runes через `svelte-check`       |
+| `npm run lint`         | GATE-ESLINT        | Повний лінтинг форматування (Prettier) та коду (ESLint Flat Config)                       |
+| `npm run format`       | —                  | Автоматичне виправлення форматування коду                                                 |
+| `npm test`             | GATE-TEST-RUNNERS  | Запуск повного комплексу юніт тестів Vitest (19 файлів, 78+ тестів)                       |
+| `npm run test:e2e`     | GATE-A11Y-AXE      | Playwright E2E автоматизовані браузерні тести та WCAG 2.2 AA аудит (`tests/a11y.spec.ts`) |
+| `npm run check:build`  | GATE-BUILD-OUTPUT  | Автоматичний гейт якості зібраного сайту (`build/index.html`, `build/sitemap.xml`)        |
+| `npm run check:bundle` | GATE-BUNDLE-BUDGET | Контроль ваги згенерованого JS бандлу (<160 KB gzip) та CSS (<50 KB gzip)                 |
+| `npm run audit:ci`     | GATE-AUDIT         | Строгий автоматичний аудит безпеки npm-пакетів                                            |
+| `lhci autorun`         | GATE-LIGHTHOUSE    | Lighthouse CI аудит продуктивності, доступності (minScore: 0.9), SEO та кращих практик    |
 
 ### CI/CD Пайплайни GitHub Actions:
+
 1. `.github/workflows/deploy.yml` — збірка, верифікація та деплой на GitHub Pages.
 2. `.github/workflows/lighthouse.yml` — повноцінний автономний аудит Lighthouse після публікації.
 3. `.github/workflows/budgets.yml` — контроль ваги бандлу при кожному PR та пуші в `main`.

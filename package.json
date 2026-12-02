@@ -1,8 +1,11 @@
 {
 	"name": "alik-vs-alex",
 	"private": true,
-	"version": "0.0.2",
+	"version": "0.0.3",
 	"type": "module",
+	"engines": {
+		"node": ">=24"
+	},
 	"scripts": {
 		"dev": "vite dev",
 		"audit:ci": "node scripts/check-audit.mjs",

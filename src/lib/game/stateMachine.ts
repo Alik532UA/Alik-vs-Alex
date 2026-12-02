@@ -3,16 +3,10 @@
  * Formalizes transition states, guards, and lifecycle hooks for TDGameEngine
  */
 
-export type GameLifecycleState = 
-	| 'IDLE' 
-	| 'PREPARING' 
-	| 'WAVE_ACTIVE' 
-	| 'WAVE_COMPLETED' 
-	| 'PAUSED' 
-	| 'VICTORY' 
-	| 'DEFEAT';
+export type GameLifecycleState =
+	'IDLE' | 'PREPARING' | 'WAVE_ACTIVE' | 'WAVE_COMPLETED' | 'PAUSED' | 'VICTORY' | 'DEFEAT';
 
-export type GameEvent = 
+export type GameEvent =
 	| 'INIT'
 	| 'START_PREPARATION'
 	| 'START_WAVE'
@@ -30,7 +24,11 @@ export interface StateTransitionContext {
 	activeEnemiesCount: number;
 }
 
-export type StateChangeSubscriber = (from: GameLifecycleState, to: GameLifecycleState, context: StateTransitionContext) => void;
+export type StateChangeSubscriber = (
+	from: GameLifecycleState,
+	to: GameLifecycleState,
+	context: StateTransitionContext
+) => void;
 
 export class GameStateMachine {
 	private _state: GameLifecycleState = 'IDLE';
@@ -54,7 +52,11 @@ export class GameStateMachine {
 	}
 
 	get canInteract(): boolean {
-		return this._state === 'PREPARING' || this._state === 'WAVE_ACTIVE' || this._state === 'WAVE_COMPLETED';
+		return (
+			this._state === 'PREPARING' ||
+			this._state === 'WAVE_ACTIVE' ||
+			this._state === 'WAVE_COMPLETED'
+		);
 	}
 
 	subscribe(subscriber: StateChangeSubscriber): () => void {
@@ -84,7 +86,10 @@ export class GameStateMachine {
 		return true;
 	}
 
-	private resolveNextState(event: GameEvent, ctx: StateTransitionContext): GameLifecycleState | null {
+	private resolveNextState(
+		event: GameEvent,
+		ctx: StateTransitionContext
+	): GameLifecycleState | null {
 		switch (event) {
 			case 'INIT':
 				return 'IDLE';

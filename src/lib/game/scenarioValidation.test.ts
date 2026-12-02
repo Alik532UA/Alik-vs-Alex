@@ -11,7 +11,10 @@ describe('ScenarioRegistry & Extensibility Verification', () => {
 		difficulty: 'normal',
 		gridWidth: 10,
 		gridHeight: 10,
-		pathWaypoints: [{ x: 0, y: 0 }, { x: 5, y: 5 }],
+		pathWaypoints: [
+			{ x: 0, y: 0 },
+			{ x: 5, y: 5 }
+		],
 		startingCredits: 200,
 		startingLives: 100,
 		waves: [
