@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { GameSaveManager } from './saveState';
 import { validateCustomLevel, type CustomLevelDefinition } from './levelSchema';
+import { STORAGE_PREFIX } from '../services/storage';
 
 describe('Game Scalability & Save Manager (STORAGE-NAMESPACE-v10)', () => {
 	let manager: GameSaveManager;
@@ -53,6 +54,20 @@ describe('Game Scalability & Save Manager (STORAGE-NAMESPACE-v10)', () => {
 		const loaded = manager.load();
 		expect(loaded.highScore).toBe(12500);
 		expect(loaded.unlockedHeroes).toEqual(['fastener_hero', 'laser_hero']);
+	});
+
+	it('falls back to defaults when persisted save data has an invalid shape', () => {
+		mockStore[`${STORAGE_PREFIX}save_state`] = JSON.stringify({
+			highScore: 'not-a-number',
+			unlockedHeroes: ['fastener_hero'],
+			settings: { sfxVolume: 'loud' }
+		});
+
+		const state = manager.load();
+
+		expect(state.highScore).toBe(0);
+		expect(state.settings.sfxVolume).toBe(0.8);
+		expect(state.settings.highContrast).toBe(false);
 	});
 
 	it('validates custom level payloads correctly', () => {

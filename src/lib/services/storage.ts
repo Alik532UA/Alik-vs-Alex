@@ -6,73 +6,93 @@ import { STORAGE_PREFIX } from './storagePrefix';
 
 export { STORAGE_PREFIX };
 
-function createStore(area: 'localStorage' | 'sessionStorage') {
+export type StorageKey = 'save_state' | 'loadout' | 'settings_locale' | 'stale_reload';
+
+type StorageArea = 'localStorage' | 'sessionStorage';
+
+function report(area: StorageArea, operation: string, key: string, error: unknown): void {
+	console.warn(`[storage] ${area} ${operation} failed for "${key}"`, error);
+}
+
+function createStore(area: StorageArea) {
 	let available = true;
 
 	function open(): Storage | null {
 		if (typeof window === 'undefined' || !available) return null;
 		try {
 			return window[area];
-		} catch {
+		} catch (error) {
 			available = false;
+			report(area, 'access', '*', error);
 			return null;
 		}
 	}
 
-	return {
-		get(key: string): string | null {
+	const store = {
+		get(key: StorageKey): string | null {
 			const s = open();
 			if (!s) return null;
 			try {
 				return s.getItem(STORAGE_PREFIX + key);
-			} catch {
+			} catch (error) {
+				report(area, 'read', key, error);
 				return null;
 			}
 		},
 
-		set(key: string, value: string): boolean {
+		set(key: StorageKey, value: string): boolean {
 			const s = open();
 			if (!s) return false;
 			try {
 				s.setItem(STORAGE_PREFIX + key, value);
 				return true;
-			} catch {
+			} catch (error) {
+				report(area, 'write', key, error);
 				return false;
 			}
 		},
 
-		remove(key: string): boolean {
+		remove(key: StorageKey): boolean {
 			const s = open();
 			if (!s) return false;
 			try {
 				s.removeItem(STORAGE_PREFIX + key);
 				return true;
-			} catch {
+			} catch (error) {
+				report(area, 'remove', key, error);
 				return false;
 			}
 		},
 
-		getJSON<T>(key: string, fallback: T): T {
-			const raw = this.get(key);
-			if (raw === null) return fallback;
+		getJSON<T>(key: StorageKey, isValid: (value: unknown) => value is T): T | null {
+			const raw = store.get(key);
+			if (raw === null) return null;
 			try {
-				return JSON.parse(raw) as T;
-			} catch {
-				return fallback;
+				const value: unknown = JSON.parse(raw);
+				return isValid(value) ? value : null;
+			} catch (error) {
+				report(area, 'JSON read', key, error);
+				return null;
 			}
 		},
 
-		setJSON<T>(key: string, value: T): boolean {
+		setJSON(key: StorageKey, value: unknown): boolean {
 			try {
-				return this.set(key, JSON.stringify(value));
-			} catch {
+				const raw = JSON.stringify(value);
+				if (typeof raw !== 'string') {
+					report(area, 'JSON write', key, new TypeError('Value is not JSON-serializable'));
+					return false;
+				}
+				return store.set(key, raw);
+			} catch (error) {
+				report(area, 'JSON write', key, error);
 				return false;
 			}
 		},
 
-		clear(): void {
+		clear(): number {
 			const s = open();
-			if (!s) return;
+			if (!s) return 0;
 			try {
 				const keysToRemove: string[] = [];
 				for (let i = 0; i < s.length; i++) {
@@ -84,11 +104,15 @@ function createStore(area: 'localStorage' | 'sessionStorage') {
 				for (const k of keysToRemove) {
 					s.removeItem(k);
 				}
-			} catch {
-				// ignore errors during cleanup
+				return keysToRemove.length;
+			} catch (error) {
+				report(area, 'clear', STORAGE_PREFIX, error);
+				return 0;
 			}
 		}
 	};
+
+	return store;
 }
 
 export const storage = createStore('localStorage');

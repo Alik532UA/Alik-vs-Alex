@@ -57,5 +57,30 @@ export default defineConfig(
 				{ argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' }
 			]
 		}
+	},
+	{
+		files: ['src/**/*.{ts,js,svelte}'],
+		ignores: ['src/**/*.{test,spec}.ts'],
+		rules: {
+			'no-restricted-globals': [
+				'error',
+				{ name: 'localStorage', message: 'Use $lib/services/storage.ts.' },
+				{ name: 'sessionStorage', message: 'Use $lib/services/storage.ts.' }
+			],
+			'no-restricted-properties': [
+				'error',
+				{ object: 'window', property: 'localStorage', message: 'Use the storage facade.' },
+				{ object: 'window', property: 'sessionStorage', message: 'Use the storage facade.' },
+				{ object: 'globalThis', property: 'localStorage', message: 'Use the storage facade.' },
+				{ object: 'globalThis', property: 'sessionStorage', message: 'Use the storage facade.' }
+			]
+		}
+	},
+	{
+		files: ['src/lib/services/storage.ts'],
+		rules: {
+			'no-restricted-globals': 'off',
+			'no-restricted-properties': 'off'
+		}
 	}
 );

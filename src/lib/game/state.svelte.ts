@@ -4,6 +4,28 @@ import { LOADOUT_PRESETS, ALL_TOWERS, ALL_HEROES, getRandomLoadout } from './pre
 import { storage } from '$lib/services/storage';
 import type { GameLocale } from '$lib/i18n/game';
 
+type SavedLoadout = {
+	towers: TowerId[];
+	heroes: HeroId[];
+	preset?: string | null;
+};
+
+function isSavedLoadout(value: unknown): value is SavedLoadout {
+	if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
+	return (
+		'towers' in value &&
+		Array.isArray(value.towers) &&
+		value.towers.every((tower) => ALL_TOWERS.some((knownTower) => knownTower === tower)) &&
+		'heroes' in value &&
+		Array.isArray(value.heroes) &&
+		value.heroes.every((hero) => ALL_HEROES.some((knownHero) => knownHero === hero)) &&
+		(!('preset' in value) ||
+			value.preset === null ||
+			value.preset === undefined ||
+			typeof value.preset === 'string')
+	);
+}
+
 export type ScreenMode = 'menu' | 'loadout' | 'briefing' | 'playing';
 
 class GameController {
@@ -122,11 +144,7 @@ class GameController {
 
 	loadSavedLoadout() {
 		this.loadSavedLocale();
-		const saved = storage.getJSON<{
-			towers?: TowerId[];
-			heroes?: HeroId[];
-			preset?: string | null;
-		} | null>('loadout', null);
+		const saved = storage.getJSON('loadout', isSavedLoadout);
 
 		if (saved && Array.isArray(saved.towers) && Array.isArray(saved.heroes)) {
 			const validTowers = saved.towers.filter((t) => ALL_TOWERS.includes(t)).slice(0, 5);
