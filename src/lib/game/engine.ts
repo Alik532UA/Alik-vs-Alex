@@ -227,6 +227,8 @@ export class TDGameEngine {
 			}
 			cursorTime += group.delayAfter;
 		}
+		// An early call overlaps the running wave, and update() only looks at the queue head
+		this.spawnQueue.sort((a, b) => a.spawnAt - b.spawnAt);
 	}
 
 	moveHero(heroId: HeroId, target: Vec2) {
