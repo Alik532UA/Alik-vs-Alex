@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { MISSION_01 } from './configs';
+import { ENEMIES, HEROES, MISSION_01 } from './configs';
 import { TDGameEngine } from './engine';
-import type { ActiveEnemy, AlliedUnit } from './engine';
+import type { ActiveEnemy, ActiveHero, AlliedUnit } from './engine';
 import { game } from './state.svelte';
-import type { EnemyId, Vec2 } from './types';
+import type { EnemyId, HeroId, Vec2 } from './types';
 
 const STEP = 0.05;
 
@@ -49,9 +49,30 @@ function addUnit(pos: Vec2, overrides: Partial<AlliedUnit> = {}): AlliedUnit {
 	return unit;
 }
 
+// A hero that never shoots, so the enemy survives long enough to act
+function addHero(id: HeroId, pos: Vec2, overrides: Partial<ActiveHero> = {}): ActiveHero {
+	const hero: ActiveHero = {
+		id,
+		x: pos.x,
+		y: pos.y,
+		targetX: pos.x,
+		targetY: pos.y,
+		hp: HEROES[id].hp,
+		maxHp: HEROES[id].hp,
+		respawnTimer: 0,
+		attackTimer: 9999,
+		abilityCooldownTimer: 0,
+		buffTimer: 0,
+		...overrides
+	};
+	engine.heroes.push(hero);
+	return hero;
+}
+
 beforeEach(() => {
 	game.applyPreset('balance');
 	game.startMission();
+	game.nextWaveCountdown = 9999; // waves start only when a test calls them
 	engine = new TDGameEngine();
 	// Heroes shoot on their own; tests that need them add them back
 	engine.heroes = [];
@@ -152,5 +173,66 @@ describe('Enemy killed on the last waypoint', () => {
 		spawnEnemy('spitter', exit, lastIndex);
 		run(STEP);
 		expect(game.lives).toBe(MISSION_01.startingLives - 1);
+	});
+});
+
+describe('Hero damage', () => {
+	const roadside = { x: 150, y: 160 };
+
+	it('takes melee damage from a ground enemy that walks past', () => {
+		const hero = addHero('laser_hero', roadside);
+		const hound = spawnEnemy('pack_hound', { x: 100, y: 140 });
+		run(3);
+		expect(hound.x).toBeGreaterThan(200);
+		const lost = hero.maxHp - hero.hp;
+		expect(lost).toBeGreaterThanOrEqual(ENEMIES.pack_hound.damage);
+		expect(lost).toBeLessThanOrEqual(ENEMIES.pack_hound.damage * 2);
+	});
+
+	it('is safe from enemies out of reach and from harmless air enemies', () => {
+		const hero = addHero('laser_hero', { x: 150, y: 220 });
+		spawnEnemy('pack_hound', { x: 100, y: 140 });
+		run(3);
+		expect(hero.hp).toBe(hero.maxHp);
+
+		engine.enemies = [];
+		const onRoad = addHero('fastener_hero', { x: 150, y: 140 });
+		spawnEnemy('glider', { x: 100, y: 140 });
+		run(3);
+		expect(onRoad.hp).toBe(onRoad.maxHp);
+	});
+
+	it('is shot by a spitter, but allied units draw fire first', () => {
+		const hero = addHero('laser_hero', { x: 150, y: 220 });
+		const unit = addUnit({ x: 150, y: 60 });
+		spawnEnemy('spitter', { x: 150, y: 140 });
+		run(STEP);
+		expect(unit.hp).toBe(unit.maxHp - ENEMIES.spitter.rangedDamage!);
+		expect(hero.hp).toBe(hero.maxHp);
+
+		engine.units = [];
+		run(1.5);
+		expect(hero.hp).toBe(hero.maxHp - ENEMIES.spitter.rangedDamage!);
+	});
+
+	it('is knocked out at zero health and returns at full health', () => {
+		const hero = addHero('laser_hero', roadside, { hp: 5, buffTimer: 5 });
+		spawnEnemy('pack_hound', { x: 140, y: 140 });
+		run(STEP);
+		expect(hero.hp).toBe(0);
+		expect(hero.respawnTimer).toBeGreaterThan(HEROES.laser_hero.respawnTime - 1);
+
+		engine.moveHero('laser_hero', { x: 500, y: 500 });
+		engine.triggerHeroAbility('laser_hero');
+		expect(hero.targetX).toBe(roadside.x);
+		expect(hero.abilityCooldownTimer).toBe(0);
+
+		// Enemies ignore a hero who is down
+		run(2);
+		expect(hero.hp).toBe(0);
+		engine.enemies = [];
+		run(HEROES.laser_hero.respawnTime);
+		expect(hero.respawnTimer).toBe(0);
+		expect(hero.hp).toBe(hero.maxHp);
 	});
 });

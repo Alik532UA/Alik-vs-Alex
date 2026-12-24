@@ -91,7 +91,7 @@ export interface VisualEffect {
 	text?: string;
 }
 
-// How close a ground enemy must come before an allied unit holds it
+// How close a ground enemy must come before an allied unit holds it or it can strike a hero
 const BLOCK_RADIUS = 32;
 // Path length of a jumper's leap: clears a full unit group (spread 28) plus its block radius
 const LEAP_DISTANCE = BLOCK_RADIUS * 2 + 36;
@@ -495,26 +495,40 @@ export class TDGameEngine {
 				}
 			}
 
-			// Ranged Spitter attacks nearby allied units
+			// Ranged Spitter attacks nearby allied units, then heroes
 			if (cfg.rangedDamage && cfg.rangedRange) {
 				e.attackTimer -= dt;
 				const unitTarget = this.units.find(
 					(u) => Math.hypot(u.x - e.x, u.y - e.y) <= cfg.rangedRange!
 				);
-				if (unitTarget && e.attackTimer <= 0) {
+				const heroTarget = unitTarget ? undefined : this.findHeroInReach(e, cfg.rangedRange);
+				const target = unitTarget ?? heroTarget;
+				if (target && e.attackTimer <= 0) {
 					e.attackTimer = 1.4;
-					unitTarget.hp -= cfg.rangedDamage;
 					this.effects.push({
 						x: e.x,
 						y: e.y,
-						targetX: unitTarget.x,
-						targetY: unitTarget.y,
+						targetX: target.x,
+						targetY: target.y,
 						color: '#84cc16',
 						ttl: 0.15,
 						maxTtl: 0.15,
 						kind: 'beam'
 					});
-					if (unitTarget.hp <= 0) this.handleUnitKilledByEnemy(unitTarget, e);
+					if (unitTarget) {
+						unitTarget.hp -= cfg.rangedDamage;
+						if (unitTarget.hp <= 0) this.handleUnitKilledByEnemy(unitTarget, e);
+					} else if (heroTarget) {
+						this.damageHero(heroTarget, cfg.rangedDamage);
+					}
+				}
+			} else if (cfg.domain === 'ground' && cfg.damage > 0) {
+				// Melee enemies strike a hero in passing, without stopping
+				e.attackTimer = Math.max(0, e.attackTimer - dt);
+				const heroTarget = this.findHeroInReach(e, BLOCK_RADIUS);
+				if (heroTarget && e.attackTimer <= 0) {
+					e.attackTimer = 1.0;
+					this.damageHero(heroTarget, cfg.damage);
 				}
 			}
 
@@ -803,6 +817,28 @@ export class TDGameEngine {
 				this.effects = this.effects.filter((f) => f !== fx);
 			}
 		}
+	}
+
+	private findHeroInReach(enemy: ActiveEnemy, reach: number): ActiveHero | undefined {
+		return this.heroes.find(
+			(h) => h.respawnTimer <= 0 && Math.hypot(h.x - enemy.x, h.y - enemy.y) <= reach
+		);
+	}
+
+	private damageHero(hero: ActiveHero, damage: number) {
+		hero.hp = Math.max(0, hero.hp - damage);
+		if (hero.hp > 0) return;
+		hero.respawnTimer = HEROES[hero.id].respawnTime;
+		hero.buffTimer = 0;
+		this.effects.push({
+			x: hero.x,
+			y: hero.y - 30,
+			color: '#f87171',
+			ttl: 1.2,
+			maxTtl: 1.2,
+			kind: 'text',
+			text: game.locale === 'en' ? 'KNOCKOUT!' : 'НОКАУТ!'
+		});
 	}
 
 	private handleUnitKilledByEnemy(unit: AlliedUnit, killer: ActiveEnemy) {
