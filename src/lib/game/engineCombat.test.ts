@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { MISSION_01 } from './configs';
 import { TDGameEngine } from './engine';
+import type { ActiveEnemy, AlliedUnit } from './engine';
 import { game } from './state.svelte';
+import type { EnemyId, Vec2 } from './types';
 
 const STEP = 0.05;
 
@@ -13,6 +15,38 @@ function run(seconds: number, onTick?: () => void) {
 		engine.update(STEP);
 		onTick?.();
 	}
+}
+
+function spawnEnemy(type: EnemyId, pos?: Vec2, waypointIndex = 0): ActiveEnemy {
+	const internals = engine as unknown as {
+		spawnEnemy(type: EnemyId, pos?: Vec2, waypointIndex?: number): void;
+	};
+	internals.spawnEnemy(type, pos, waypointIndex);
+	return engine.enemies[engine.enemies.length - 1];
+}
+
+function addUnit(pos: Vec2, overrides: Partial<AlliedUnit> = {}): AlliedUnit {
+	const unit: AlliedUnit = {
+		uid: 1000 + engine.units.length,
+		parentSlotId: 's1',
+		towerType: 'exosuit',
+		towerLevel: 1,
+		x: pos.x,
+		y: pos.y,
+		homeX: pos.x,
+		homeY: pos.y,
+		hp: 100_000,
+		maxHp: 100_000,
+		damage: 0,
+		batteryTimer: 999,
+		maxBattery: 999,
+		deathShockDamage: 0,
+		deathStunDuration: 0,
+		attackTimer: 0,
+		...overrides
+	};
+	engine.units.push(unit);
+	return unit;
 }
 
 beforeEach(() => {
@@ -50,5 +84,47 @@ describe('Early wave call', () => {
 			MISSION_01.waves[1].groups.reduce((sum, g) => sum + g.count, 0);
 		run(5, () => engine.enemies.forEach((e) => seen.add(e.uid)));
 		expect(seen.size).toBe(expected);
+	});
+});
+
+describe('Jumper', () => {
+	// The first road segment runs right along y = 140
+	const barrier = [
+		{ x: 164, y: 140 },
+		{ x: 143, y: 152 },
+		{ x: 143, y: 128 }
+	];
+
+	it('leaps over a whole group of blockers', () => {
+		barrier.forEach((pos) => addUnit(pos));
+		const jumper = spawnEnemy('jumper', { x: 100, y: 140 });
+
+		run(1);
+		expect(jumper.blockedByUnitUid).not.toBeNull();
+		expect(jumper.x).toBeLessThan(143);
+
+		run(6);
+		expect(jumper.x).toBeGreaterThan(200);
+		expect(jumper.blockedByUnitUid).toBeNull();
+	});
+
+	it('is held by the next barrier until the jump recharges', () => {
+		addUnit({ x: 100, y: 140 });
+		addUnit({ x: 240, y: 140 });
+		const jumper = spawnEnemy('jumper', { x: 90, y: 140 });
+		jumper.jumpTimer = 0;
+
+		run(3);
+		expect(jumper.blockedByUnitUid).toBe(1001);
+		run(4);
+		expect(jumper.blockedByUnitUid).toBeNull();
+	});
+
+	it('does not let other ground enemies through', () => {
+		barrier.forEach((pos) => addUnit(pos));
+		const hound = spawnEnemy('pack_hound', { x: 100, y: 140 });
+		run(10);
+		expect(hound.blockedByUnitUid).not.toBeNull();
+		expect(hound.x).toBeLessThan(143);
 	});
 });

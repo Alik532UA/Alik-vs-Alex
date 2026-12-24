@@ -19,6 +19,7 @@ export interface ActiveEnemy {
 	shieldedTimer: number;
 	blockedByUnitUid: number | null;
 	jumpTimer: number;
+	leapUntilDistance: number; // cannot be blocked until distanceTraveled reaches this
 	spawnTimer: number;
 	attackTimer: number;
 }
@@ -89,6 +90,11 @@ export interface VisualEffect {
 	kind: 'circle' | 'beam' | 'text';
 	text?: string;
 }
+
+// How close a ground enemy must come before an allied unit holds it
+const BLOCK_RADIUS = 32;
+// Path length of a jumper's leap: clears a full unit group (spread 28) plus its block radius
+const LEAP_DISTANCE = BLOCK_RADIUS * 2 + 36;
 
 export class TDGameEngine {
 	enemies: ActiveEnemy[] = [];
@@ -328,6 +334,7 @@ export class TDGameEngine {
 			shieldedTimer: 0,
 			blockedByUnitUid: null,
 			jumpTimer: cfg.jumpCooldown ?? 4,
+			leapUntilDistance: 0,
 			spawnTimer: cfg.periodicSpawn?.interval ?? 5,
 			attackTimer: 0
 		});
@@ -453,6 +460,9 @@ export class TDGameEngine {
 				}
 			}
 
+			// The jump recharges while blocked too, otherwise a held jumper never leaps
+			e.jumpTimer = Math.max(0, e.jumpTimer - dt);
+
 			// Check if blocked by an allied unit
 			if (e.blockedByUnitUid !== null) {
 				const blocker = this.units.find((u) => u.uid === e.blockedByUnitUid);
@@ -461,6 +471,7 @@ export class TDGameEngine {
 				} else if (cfg.canJump && e.jumpTimer <= 0) {
 					// Jumper leaps over blocker
 					e.jumpTimer = cfg.jumpCooldown ?? 4.5;
+					e.leapUntilDistance = e.distanceTraveled + LEAP_DISTANCE;
 					e.blockedByUnitUid = null;
 					this.effects.push({
 						x: e.x,
@@ -483,7 +494,6 @@ export class TDGameEngine {
 					continue;
 				}
 			}
-			e.jumpTimer = Math.max(0, e.jumpTimer - dt);
 
 			// Ranged Spitter attacks nearby allied units
 			if (cfg.rangedDamage && cfg.rangedRange) {
@@ -691,7 +701,8 @@ export class TDGameEngine {
 				(e) =>
 					ENEMIES[e.type].domain === 'ground' &&
 					(e.blockedByUnitUid === u.uid || e.blockedByUnitUid === null) &&
-					Math.hypot(e.x - u.x, e.y - u.y) <= 32
+					e.distanceTraveled >= e.leapUntilDistance &&
+					Math.hypot(e.x - u.x, e.y - u.y) <= BLOCK_RADIUS
 			);
 
 			if (enemy) {
