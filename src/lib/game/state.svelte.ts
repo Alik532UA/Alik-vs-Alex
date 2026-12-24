@@ -4,9 +4,12 @@ import { LOADOUT_PRESETS, ALL_TOWERS, ALL_HEROES, getRandomLoadout } from './pre
 import { storage } from '$lib/services/storage';
 import type { GameLocale } from '$lib/i18n/game';
 
+const MAX_TOWERS = 5;
+const MAX_HEROES = 2;
+
 type SavedLoadout = {
-	towers: TowerId[];
-	heroes: HeroId[];
+	towers: unknown[];
+	heroes: unknown[];
 	preset?: string | null;
 };
 
@@ -15,15 +18,20 @@ function isSavedLoadout(value: unknown): value is SavedLoadout {
 	return (
 		'towers' in value &&
 		Array.isArray(value.towers) &&
-		value.towers.every((tower) => ALL_TOWERS.some((knownTower) => knownTower === tower)) &&
 		'heroes' in value &&
 		Array.isArray(value.heroes) &&
-		value.heroes.every((hero) => ALL_HEROES.some((knownHero) => knownHero === hero)) &&
 		(!('preset' in value) ||
 			value.preset === null ||
 			value.preset === undefined ||
 			typeof value.preset === 'string')
 	);
+}
+
+/** Known ids only, without duplicates, cut to the limit. */
+function repairSelection<T extends string>(saved: unknown[], known: readonly T[], max: number) {
+	return [...new Set(saved)]
+		.flatMap((id) => known.find((knownId) => knownId === id) ?? [])
+		.slice(0, max);
 }
 
 export type ScreenMode = 'menu' | 'loadout' | 'briefing' | 'playing';
@@ -85,7 +93,7 @@ class GameController {
 		if (this.selectedTowers.includes(id)) {
 			// Deselects clicked tower, freeing slot for another selection
 			this.selectedTowers = this.selectedTowers.filter((t) => t !== id);
-		} else if (this.selectedTowers.length < 5) {
+		} else if (this.selectedTowers.length < MAX_TOWERS) {
 			// Selects tower only if under maximum limit
 			this.selectedTowers = [...this.selectedTowers, id];
 		}
@@ -98,7 +106,7 @@ class GameController {
 		if (this.selectedHeroes.includes(id)) {
 			// Deselects clicked hero, freeing slot for another selection
 			this.selectedHeroes = this.selectedHeroes.filter((h) => h !== id);
-		} else if (this.selectedHeroes.length < 2) {
+		} else if (this.selectedHeroes.length < MAX_HEROES) {
 			// Selects hero only if under maximum limit
 			this.selectedHeroes = [...this.selectedHeroes, id];
 		}
@@ -146,15 +154,16 @@ class GameController {
 		this.loadSavedLocale();
 		const saved = storage.getJSON('loadout', isSavedLoadout);
 
-		if (saved && Array.isArray(saved.towers) && Array.isArray(saved.heroes)) {
-			const validTowers = saved.towers.filter((t) => ALL_TOWERS.includes(t)).slice(0, 5);
-			const validHeroes = saved.heroes.filter((h) => ALL_HEROES.includes(h)).slice(0, 2);
-			if (validTowers.length > 0 || validHeroes.length > 0) {
-				this.selectedTowers = validTowers;
-				this.selectedHeroes = validHeroes;
-				this.activePresetId = saved.preset ?? null;
-			}
-		}
+		if (!saved) return;
+		const towers = repairSelection(saved.towers, ALL_TOWERS, MAX_TOWERS);
+		const heroes = repairSelection(saved.heroes, ALL_HEROES, MAX_HEROES);
+		if (towers.length === 0 && heroes.length === 0) return;
+
+		const repaired = towers.length !== saved.towers.length || heroes.length !== saved.heroes.length;
+		this.selectedTowers = towers;
+		this.selectedHeroes = heroes;
+		this.activePresetId = repaired ? null : (saved.preset ?? null);
+		if (repaired) this.saveLoadout();
 	}
 
 	startMission() {
