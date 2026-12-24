@@ -27,7 +27,11 @@
 	}
 </script>
 
-<div class="max-w-3xl w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+<main
+	id="main-content"
+	tabindex="-1"
+	class="max-w-3xl w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 focus:outline-none"
+>
 	<div class="text-xs font-bold uppercase text-amber-400">{mission.district}</div>
 	<h2 class="text-3xl font-extrabold">{mission.title}</h2>
 	<p class="text-slate-400 text-sm">{mission.subtitle}</p>
@@ -157,4 +161,4 @@
 			{t.btnToBattle}
 		</button>
 	</div>
-</div>
+</main>

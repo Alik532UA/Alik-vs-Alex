@@ -11,8 +11,10 @@
 	const t = $derived(getTranslation(game.locale));
 </script>
 
-<div
-	class="max-w-4xl w-full bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl space-y-6"
+<main
+	id="main-content"
+	tabindex="-1"
+	class="max-w-4xl w-full bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl space-y-6 focus:outline-none"
 >
 	<div class="flex items-center justify-between border-b border-slate-800 pb-4">
 		<div>
@@ -64,4 +66,4 @@
 			{t.btnPrepareMission}
 		</button>
 	</div>
-</div>
+</main>

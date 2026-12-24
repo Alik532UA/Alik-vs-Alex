@@ -518,7 +518,11 @@
 	{:else if game.screen === 'playing'}
 		<!-- Hidden element to subscribe HUD to hudTick -->
 		<span class="hidden">{hudTick}</span>
-		<div class="w-full max-w-[1120px] space-y-2">
+		<main
+			id="main-content"
+			tabindex="-1"
+			class="w-full max-w-[1120px] space-y-2 focus:outline-none"
+		>
 			<!-- Top HUD Bar -->
 			<div
 				class="flex flex-wrap items-center justify-between bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 gap-3"
@@ -864,7 +868,7 @@
 					{/if}
 				</div>
 			</div>
-		</div>
+		</main>
 	{/if}
 
 	<!-- Encyclopedia / Bestiary Modal (Showcasing all 47 artworks!) -->

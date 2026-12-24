@@ -50,8 +50,10 @@
 	const inspectedTower = $derived(getLocalizedTower(inspectedTowerId, game.locale));
 </script>
 
-<div
-	class="max-w-6xl w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-6"
+<main
+	id="main-content"
+	tabindex="-1"
+	class="max-w-6xl w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-6 focus:outline-none"
 >
 	<div class="flex flex-wrap justify-between items-center gap-3">
 		<div class="flex items-center gap-4">
@@ -679,4 +681,4 @@
 			{t.btnBriefing}
 		</button>
 	</div>
-</div>
+</main>

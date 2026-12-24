@@ -126,6 +126,7 @@ export interface GameTranslations {
 	menuBtn: string;
 	pauseOverlayNotice: string;
 	canvasAriaLabel: string;
+	skipToContent: string;
 	victoryTitle: string;
 	victoryStars: string;
 	remainingLives: string;
@@ -260,6 +261,7 @@ export const GAME_I18N: Record<GameLocale, GameTranslations> = {
 		menuBtn: 'Меню',
 		pauseOverlayNotice:
 			'Пауза для огляду поля: за правилами концепту будівництво, накази героям та здібності під час паузи недоступні.',
+		skipToContent: 'Перейти до вмісту',
 		canvasAriaLabel:
 			'Ігрове поле космічної колонії: захисні вежі, сітка секторів та шлях прибульців',
 		victoryTitle: 'МАЙСТЕРНЮ ВРЯТОВАНО!',
@@ -396,6 +398,7 @@ export const GAME_I18N: Record<GameLocale, GameTranslations> = {
 		menuBtn: 'Menu',
 		pauseOverlayNotice:
 			'Tactical pause: building, hero orders, and active abilities are disabled during pause by design.',
+		skipToContent: 'Skip to content',
 		canvasAriaLabel: 'Space colony battlefield: defensive towers, sector grid, and alien path',
 		victoryTitle: 'WORKSHOP SAVED!',
 		victoryStars: 'Stars earned',

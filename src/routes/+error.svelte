@@ -11,7 +11,7 @@
 	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
-<div class="colony-error-screen">
+<main id="main-content" tabindex="-1" class="colony-error-screen">
 	<div class="terminal-card">
 		<div class="status-glitch">{status}</div>
 		<h1 class="colony-title">
@@ -28,7 +28,7 @@
 			</a>
 		</div>
 	</div>
-</div>
+</main>
 
 <style>
 	.colony-error-screen {

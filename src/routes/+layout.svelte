@@ -5,6 +5,7 @@
 	import { updated } from '$app/state';
 	import { logService } from '$lib/services/logService.svelte';
 	import { freshLoad } from '$lib/utils/staleBuild';
+	import SkipLink from '$lib/components/SkipLink.svelte';
 	import ErrorFallback from '$lib/components/ErrorFallback.svelte';
 	import type { LayoutProps } from './$types';
 
@@ -21,6 +22,8 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
+
+<SkipLink />
 
 <svelte:boundary
 	onerror={(error) =>
