@@ -128,3 +128,29 @@ describe('Jumper', () => {
 		expect(hound.x).toBeLessThan(143);
 	});
 });
+
+describe('Enemy killed on the last waypoint', () => {
+	const exit = MISSION_01.waypoints[MISSION_01.waypoints.length - 1];
+	const lastIndex = MISSION_01.waypoints.length - 1;
+
+	it('costs no lives when a robot shock kills it in the same tick', () => {
+		// A spitter shoots from range and keeps walking, so it can die on the exit itself
+		const spitter = spawnEnemy('spitter', exit, lastIndex);
+		spitter.hp = 1;
+		addUnit(
+			{ x: exit.x - 60, y: exit.y },
+			{ towerType: 'robot_line', hp: 1, deathShockDamage: 55 }
+		);
+
+		run(STEP);
+
+		expect(engine.enemies).toHaveLength(0);
+		expect(game.lives).toBe(MISSION_01.startingLives);
+	});
+
+	it('still costs lives when it survives', () => {
+		spawnEnemy('spitter', exit, lastIndex);
+		run(STEP);
+		expect(game.lives).toBe(MISSION_01.startingLives - 1);
+	});
+});

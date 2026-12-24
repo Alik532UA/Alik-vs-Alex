@@ -518,6 +518,9 @@ export class TDGameEngine {
 				}
 			}
 
+			// The robot's death shock may have just killed it: a dead enemy must not breach the exit
+			if (e.hp <= 0) continue;
+
 			// Move along waypoints
 			const nextWp = wps[e.waypointIndex + 1];
 			if (!nextWp) {
