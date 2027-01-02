@@ -1,6 +1,6 @@
 ---
 Назва: Контекст проєкту Alik-vs-Alex
-Канон: selection_criteria/v10 та product_criteria/v10
+Канон: selection_criteria/archive/v10 та product_criteria/archive/v10
 Дата оновлення: 2026-11-23
 ---
 
@@ -26,7 +26,7 @@
 ### Швидкий покажчик ключових рішень:
 
 - **Архітектура рушія**: Детермінований Headless Engine (`TDGameEngine`) та скінченний автомат `GameStateMachine` (`src/lib/game/stateMachine.ts`), повністю відокремлені від рендерера Canvas 2D (ADR 0001).
-- **Аудіо**: Процедурний синтез через Web Audio API (`GameAudioManager`) із шиною подій та безпечним фолбеком (`src/lib/services/audioFallback.ts`), що унеможливлює падіння при заблокованому автоплеї (ADR 0002).
+- **Аудіо**: Процедурний синтез через Web Audio API (`GameAudioManager` у `src/lib/game/audio.ts`), що безпечно обробляє заблокований автоплей і відсутність `AudioContext` (невикористовуваний `audioFallback.ts` видалено за SVELTE-CORE § 3.2.1).
 - **Масштабованість**: Реєстр кастомних сценаріїв `ScenarioRegistry` (`src/lib/game/scenarioRegistry.ts`) з динамічною шкалою складності та валідацією схем для модифікацій.
 - **Доступність (a11y)**: Повна клавіатурна сітка (WASD/стрілки), ARIA live region для скрінрідерів, автоматичні тести WCAG 2.2 AA.
 - **Контроль бандлу**: Автоматичний перевіряльник бюджету `scripts/check-bundle.mjs` у воркфлоу `budgets.yml` (ліміт: 160 KB gzip JS).
@@ -99,10 +99,9 @@
    - Динамічний генератор складності `calculateDifficultyMultiplier(wave)` та автоматичне масштабування юнітів.
    - Валідатор структури рівнів, що блокує некоректні модифікації.
 
-4. **Аудіо-шина та фолбек (`src/lib/services/audioFallback.ts` & `src/lib/game/audio.ts`)**:
-   - `AudioEventBus`: повна ізоляція подій звуку від бізнес-логіки бою.
-   - Автоматичний розблоковувач AudioContext при першій взаємодії користувача (`click`, `keydown`, `touchstart`).
-   - Безпечний перехват помилок у разі блокування браузером без переривання гри.
+4. **Аудіо (`src/lib/game/audio.ts`)**:
+   - `GameAudioManager`: процедурний синтез звуків Web Audio API.
+   - Безпечний перехват помилок (`resume().catch(...)`) у разі блокування автоплею браузером без переривання гри.
 
 5. **Конфігурації балансу (`src/lib/game/configs.ts`)**:
    - **8 типів веж** (кожна має 4 рівні апгрейду):

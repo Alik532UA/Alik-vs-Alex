@@ -2,7 +2,7 @@
 
 - **Статус**: Прийнято
 - **Дата**: 2026-11-09
-- **Контекст**: selection_criteria/v10, product_criteria/v10
+- **Контекст**: selection_criteria/archive/v10, product_criteria/archive/v10
 
 ## Контекст та Проблема
 

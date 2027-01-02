@@ -10,7 +10,10 @@ export default defineConfig({
 	test: {
 		environment: 'node',
 		pool: 'forks',
-		include: ['src/**/*.test.ts']
+		include: ['src/**/*.{test,spec}.ts'],
+		expect: {
+			requireAssertions: true
+		}
 	},
 	resolve: {
 		alias: {

@@ -51,6 +51,8 @@ export default defineConfig(
 			'svelte/no-at-html-tags': 'off',
 			'svelte/prefer-svelte-reactivity': 'off',
 			'svelte/require-each-key': 'off',
+			'svelte/no-inspect': 'error',
+			'svelte/valid-compile': 'error',
 			'@typescript-eslint/no-explicit-any': 'warn',
 			'@typescript-eslint/no-unused-vars': [
 				'warn',
@@ -62,6 +64,21 @@ export default defineConfig(
 		files: ['src/**/*.{ts,js,svelte}'],
 		ignores: ['src/**/*.{test,spec}.ts'],
 		rules: {
+			'no-restricted-imports': [
+				'error',
+				{
+					paths: [
+						{
+							name: 'svelte/store',
+							message: 'Use Svelte 5 Runes instead of svelte/store (SVELTE-CORE § 1.1).'
+						},
+						{
+							name: '$app/stores',
+							message: 'Use $app/state instead of $app/stores (SVELTE-CORE § 1.8).'
+						}
+					]
+				}
+			],
 			'no-restricted-globals': [
 				'error',
 				{ name: 'localStorage', message: 'Use $lib/services/storage.ts.' },

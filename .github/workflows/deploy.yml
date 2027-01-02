@@ -38,6 +38,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm run lint
 
+      - name: Verify test discovery
+        if: ${{ !cancelled() }}
+        run: npm run check:tests
+
       - name: Run unit tests
         if: ${{ !cancelled() }}
         run: npm run test:unit

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { withoutComments } from './test-support/source-text';
 
 function getSvelteFiles(dir: string, out: string[] = []): string[] {
 	const entries = readdirSync(dir);
@@ -19,7 +20,7 @@ describe('Security Invariants (SECURITY-v10)', () => {
 	it('svelte files do not use unescaped raw HTML injection {@html}', () => {
 		const svelteFiles = getSvelteFiles('src');
 		for (const file of svelteFiles) {
-			const content = readFileSync(file, 'utf-8');
+			const content = withoutComments(readFileSync(file, 'utf-8'));
 			// Allow safe {@html} only with explicit comment or none
 			expect(content).not.toMatch(/{@html\s+(?!vetted|sanitized)[a-zA-Z0-9_.]*}/);
 		}
@@ -43,7 +44,7 @@ describe('Security Invariants (SECURITY-v10)', () => {
 		}
 		getTsFiles('src/lib');
 		for (const file of tsFiles) {
-			const content = readFileSync(file, 'utf-8');
+			const content = withoutComments(readFileSync(file, 'utf-8'));
 			expect(content).not.toMatch(/\b(?:window\.)?(?:localStorage|sessionStorage)\./);
 		}
 	});
@@ -65,7 +66,7 @@ describe('Security Invariants (SECURITY-v10)', () => {
 		}
 		getSrcFiles('src');
 		for (const file of srcFiles) {
-			const content = readFileSync(file, 'utf-8');
+			const content = withoutComments(readFileSync(file, 'utf-8'));
 			expect(content).not.toMatch(/['"]ru['"]/);
 			expect(content).not.toMatch(/\b(russian|русск)\b/i);
 		}
